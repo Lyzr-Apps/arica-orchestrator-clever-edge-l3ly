@@ -1,0 +1,45 @@
+{
+  "app_name": "ARIA - Personal AI Chief of Staff",
+  "created_at": "2026-02-28T07:44:00Z",
+  "agent_ids": {
+    "aria_orchestrator": "69a29d16a96eb35aa78a9d3d",
+    "email_intelligence_agent": "69a29cf2d6637621a357358d",
+    "task_extraction_agent": "69a29cb6621931a796719606",
+    "knowledge_structuring_agent": "69a29cb7621931a796719608",
+    "morning_brief_agent": "69a29cb7b28e85b914fbfbfe"
+  },
+  "primary_agent_id": "69a29d16a96eb35aa78a9d3d",
+  "manager_agent": {
+    "agent_id": "69a29d16a96eb35aa78a9d3d",
+    "name": "ARIA Orchestrator",
+    "managed_agents": [
+      "69a29cf2d6637621a357358d",
+      "69a29cb6621931a796719606",
+      "69a29cb7621931a796719608"
+    ]
+  },
+  "schedule_ids": {
+    "morning_brief_schedule": "69a29cd825d4d77f732f1e29"
+  },
+  "schedules": {
+    "morning_brief": {
+      "schedule_id": "69a29cd825d4d77f732f1e29",
+      "agent_id": "69a29cb7b28e85b914fbfbfe",
+      "agent_name": "Morning Brief Agent",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "message": "Generate today's morning briefing. Pull the latest email classifications, top ranked tasks, overdue items, follow-ups due, yesterday's unfinished tasks, and one knowledge graph insight. Detect any scheduling conflicts and provide suggested resolutions.",
+      "is_active": false,
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  },
+  "tool_integrations": {
+    "gmail": {
+      "agent_id": "69a29cf2d6637621a357358d",
+      "agent_name": "Email Intelligence Agent",
+      "tool_source": "composio",
+      "actions": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_THREAD_ID"]
+    }
+  }
+}

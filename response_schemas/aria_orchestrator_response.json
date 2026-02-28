@@ -1,0 +1,248 @@
+{
+  "agent_name": "ARIA Orchestrator",
+  "agent_id": "69a29d16a96eb35aa78a9d3d",
+  "description": "Manager agent that coordinates Email Intelligence, Task Extraction, and Knowledge Structuring sub-agents. Aggregates structured JSON outputs. Acts as the AI Chief of Staff.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_intelligence": {
+      "emails": [
+        {
+          "email_id": "string",
+          "thread_id": "string",
+          "from": "string",
+          "subject": "string",
+          "date": "string",
+          "classification": "string",
+          "confidence": "number",
+          "summary": [
+            "string"
+          ],
+          "entities": {
+            "people": [
+              "string"
+            ],
+            "deadlines": [
+              "string"
+            ],
+            "commitments": [
+              "string"
+            ],
+            "organizations": [
+              "string"
+            ]
+          },
+          "reply_required": "boolean",
+          "reply_urgency": "string"
+        }
+      ],
+      "total_processed": "number",
+      "classification_breakdown": {
+        "needs_action": "number",
+        "fyi": "number",
+        "follow_up": "number",
+        "low_priority": "number"
+      }
+    },
+    "task_extraction": {
+      "tasks": [
+        {
+          "task_id": "string",
+          "title": "string",
+          "description": "string",
+          "source": "string",
+          "source_email_id": "string",
+          "priority_score": "number",
+          "priority_breakdown": {
+            "deadline_weight": "number",
+            "importance_weight": "number",
+            "ownership_weight": "number"
+          },
+          "ownership": "string",
+          "owner_name": "string",
+          "deadline": "string",
+          "status": "string",
+          "follow_up_condition": "string",
+          "created_at": "string"
+        }
+      ],
+      "total_tasks": "number",
+      "ownership_breakdown": {
+        "you_owe": "number",
+        "they_owe": "number"
+      },
+      "overdue_count": "number"
+    },
+    "knowledge_graph": {
+      "graph_nodes": [
+        {
+          "node_id": "string",
+          "type": "string",
+          "label": "string",
+          "description": "string",
+          "metadata": {
+            "source": "string",
+            "created_at": "string",
+            "confidence": "number"
+          },
+          "tags": [
+            "string"
+          ]
+        }
+      ],
+      "graph_edges": [
+        {
+          "edge_id": "string",
+          "source_node_id": "string",
+          "target_node_id": "string",
+          "relationship": "string",
+          "weight": "number",
+          "metadata": {
+            "source": "string",
+            "created_at": "string"
+          }
+        }
+      ],
+      "total_nodes": "number",
+      "total_edges": "number",
+      "node_type_counts": {
+        "person": "number",
+        "project": "number",
+        "skill": "number",
+        "topic": "number",
+        "idea": "number",
+        "commitment": "number",
+        "decision": "number",
+        "reflection": "number"
+      }
+    },
+    "processing_summary": {
+      "total_emails_processed": "number",
+      "total_tasks_extracted": "number",
+      "total_graph_nodes": "number",
+      "total_graph_edges": "number",
+      "processing_timestamp": "string"
+    }
+  },
+  "example_response": {
+    "email_intelligence": {
+      "emails": [
+        {
+          "email_id": "sample string",
+          "thread_id": "sample string",
+          "from": "sample string",
+          "subject": "sample string",
+          "date": "sample string",
+          "classification": "sample string",
+          "confidence": 0,
+          "summary": [
+            "sample string"
+          ],
+          "entities": {
+            "people": [
+              "sample string"
+            ],
+            "deadlines": [
+              "sample string"
+            ],
+            "commitments": [
+              "sample string"
+            ],
+            "organizations": [
+              "sample string"
+            ]
+          },
+          "reply_required": false,
+          "reply_urgency": "sample string"
+        }
+      ],
+      "total_processed": 0,
+      "classification_breakdown": {
+        "needs_action": 0,
+        "fyi": 0,
+        "follow_up": 0,
+        "low_priority": 0
+      }
+    },
+    "task_extraction": {
+      "tasks": [
+        {
+          "task_id": "sample string",
+          "title": "sample string",
+          "description": "sample string",
+          "source": "sample string",
+          "source_email_id": "sample string",
+          "priority_score": 0,
+          "priority_breakdown": {
+            "deadline_weight": 0,
+            "importance_weight": 0,
+            "ownership_weight": 0
+          },
+          "ownership": "sample string",
+          "owner_name": "sample string",
+          "deadline": "sample string",
+          "status": "sample string",
+          "follow_up_condition": "sample string",
+          "created_at": "sample string"
+        }
+      ],
+      "total_tasks": 0,
+      "ownership_breakdown": {
+        "you_owe": 0,
+        "they_owe": 0
+      },
+      "overdue_count": 0
+    },
+    "knowledge_graph": {
+      "graph_nodes": [
+        {
+          "node_id": "sample string",
+          "type": "sample string",
+          "label": "sample string",
+          "description": "sample string",
+          "metadata": {
+            "source": "sample string",
+            "created_at": "sample string",
+            "confidence": 0
+          },
+          "tags": [
+            "sample string"
+          ]
+        }
+      ],
+      "graph_edges": [
+        {
+          "edge_id": "sample string",
+          "source_node_id": "sample string",
+          "target_node_id": "sample string",
+          "relationship": "sample string",
+          "weight": 0,
+          "metadata": {
+            "source": "sample string",
+            "created_at": "sample string"
+          }
+        }
+      ],
+      "total_nodes": 0,
+      "total_edges": 0,
+      "node_type_counts": {
+        "person": 0,
+        "project": 0,
+        "skill": 0,
+        "topic": 0,
+        "idea": 0,
+        "commitment": 0,
+        "decision": 0,
+        "reflection": 0
+      }
+    },
+    "processing_summary": {
+      "total_emails_processed": 0,
+      "total_tasks_extracted": 0,
+      "total_graph_nodes": 0,
+      "total_graph_edges": 0,
+      "processing_timestamp": "sample string"
+    }
+  }
+}

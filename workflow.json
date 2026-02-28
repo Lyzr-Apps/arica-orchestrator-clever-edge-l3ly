@@ -1,0 +1,176 @@
+{
+  "workflow": {
+    "name": "ARIA - Personal AI Chief of Staff",
+    "description": "AI Chief of Staff that coordinates email intelligence, task extraction, and knowledge structuring with daily morning briefings.",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "aria_orchestrator",
+        "type": "Agent",
+        "label": "ARIA Orchestrator",
+        "nodeCategory": "agent",
+        "agent_id": "69a29d16a96eb35aa78a9d3d",
+        "agent_type": "manager",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "managed_agents": [
+          "69a29cf2d6637621a357358d",
+          "69a29cb6621931a796719606",
+          "69a29cb7621931a796719608"
+        ]
+      },
+      {
+        "id": "email_intelligence",
+        "type": "Agent",
+        "label": "Email Intelligence Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a29cf2d6637621a357358d",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "tools": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_THREAD_ID"]
+      },
+      {
+        "id": "task_extraction",
+        "type": "Agent",
+        "label": "Task Extraction Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a29cb6621931a796719606",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2
+      },
+      {
+        "id": "knowledge_structuring",
+        "type": "Agent",
+        "label": "Knowledge Structuring Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a29cb7621931a796719608",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2
+      },
+      {
+        "id": "morning_brief",
+        "type": "Agent",
+        "label": "Morning Brief Agent (Scheduled: Daily 7:00 AM)",
+        "nodeCategory": "agent",
+        "agent_id": "69a29cb7b28e85b914fbfbfe",
+        "agent_type": "independent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "schedule": {
+          "schedule_id": "69a29cd825d4d77f732f1e29",
+          "cron_expression": "0 7 * * *",
+          "timezone": "America/New_York",
+          "is_active": false
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Aggregated Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "aria_orchestrator" },
+      { "source": "aria_orchestrator", "target": "email_intelligence" },
+      { "source": "aria_orchestrator", "target": "task_extraction" },
+      { "source": "aria_orchestrator", "target": "knowledge_structuring" },
+      { "source": "aria_orchestrator", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "name": "ARIA Orchestrator",
+      "agent_id": "69a29d16a96eb35aa78a9d3d",
+      "type": "manager",
+      "role": "AI Chief of Staff Orchestrator",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "id": "69a29cf2d6637621a357358d",
+          "name": "Email Intelligence Agent"
+        },
+        {
+          "id": "69a29cb6621931a796719606",
+          "name": "Task Extraction Agent"
+        },
+        {
+          "id": "69a29cb7621931a796719608",
+          "name": "Knowledge Structuring Agent"
+        }
+      ]
+    },
+    {
+      "name": "Email Intelligence Agent",
+      "agent_id": "69a29cf2d6637621a357358d",
+      "type": "sub-agent",
+      "role": "Email Classification and Intelligence Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_THREAD_ID"]
+        }
+      ]
+    },
+    {
+      "name": "Task Extraction Agent",
+      "agent_id": "69a29cb6621931a796719606",
+      "type": "sub-agent",
+      "role": "Task Extraction and Priority Scoring Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": []
+    },
+    {
+      "name": "Knowledge Structuring Agent",
+      "agent_id": "69a29cb7621931a796719608",
+      "type": "sub-agent",
+      "role": "Knowledge Graph Structuring Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": []
+    },
+    {
+      "name": "Morning Brief Agent",
+      "agent_id": "69a29cb7b28e85b914fbfbfe",
+      "type": "independent",
+      "role": "Daily Briefing Generator and Conflict Detection Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "schedule": {
+        "schedule_id": "69a29cd825d4d77f732f1e29",
+        "cron_expression": "0 7 * * *",
+        "timezone": "America/New_York",
+        "is_active": false
+      }
+    }
+  ]
+}
